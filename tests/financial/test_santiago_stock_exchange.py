@@ -74,8 +74,10 @@ class TestSantiagoStockExchange(CommonFinancialTests, TestCase):
         )
 
     def test_no_regional_holidays_and_preserved_custom_dates(self):
-        for subdiv, dt in (("AP", "2024-06-07"), ("NB", "2024-08-20")):
-            self.assertNotIn(dt, SantiagoStockExchange(years=2024, subdiv=subdiv))
+        self.assertNoHoliday("2024-06-07", "2024-08-20")
+        for subdiv in ("AP", "NB"):
+            with self.assertRaises(NotImplementedError):
+                SantiagoStockExchange(years=2024, subdiv=subdiv)
 
         no_observed = SantiagoStockExchange(
             years=2025, observed=False, categories=SantiagoStockExchange.supported_categories
