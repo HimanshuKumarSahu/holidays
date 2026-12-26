@@ -22,7 +22,7 @@ class EgyptianExchange(Egypt):
     plus the January 1 Bank Holiday (end of financial year) and Coptic Easter Sunday.
 
     References:
-        * <https://www.egx.com.eg/en/holidays.aspx>
+        * <https://web.archive.org/web/20230513122107/https://www.egx.com.eg/en/Trading_Calendar.aspx>
     """
 
     country = None  # type: ignore[assignment]
